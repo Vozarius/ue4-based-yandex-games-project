@@ -1,0 +1,87 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28315.86
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Engine", "Engine", "{3C3912DB-EAAD-4D2B-9A94-E3FD5D9CBC8E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Games", "Games", "{0CE67888-FADB-400E-9060-74DF9A9EBE98}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UE4", "Intermediate\ProjectFiles\UE4.vcxproj", "{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Based_Yandex_Project", "Intermediate\ProjectFiles\Based_Yandex_Project.vcxproj", "{6204C9A2-2D48-46DA-8E41-948FB134115B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Visualizers", "Visualizers", "{CF69BBE9-7FCC-43D2-8D13-11E3FBF98722}"
+	ProjectSection(SolutionItems) = preProject
+		C:\Program Files\Epic Games\UE_4.23\Engine\Extras\VisualStudioDebugging\UE4.natvis = C:\Program Files\Epic Games\UE_4.23\Engine\Extras\VisualStudioDebugging\UE4.natvis
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		DebugGame Editor|HTML5 = DebugGame Editor|HTML5
+		DebugGame Editor|Win32 = DebugGame Editor|Win32
+		DebugGame Editor|Win64 = DebugGame Editor|Win64
+		DebugGame|HTML5 = DebugGame|HTML5
+		DebugGame|Win32 = DebugGame|Win32
+		DebugGame|Win64 = DebugGame|Win64
+		Development Editor|HTML5 = Development Editor|HTML5
+		Development Editor|Win32 = Development Editor|Win32
+		Development Editor|Win64 = Development Editor|Win64
+		Development|HTML5 = Development|HTML5
+		Development|Win32 = Development|Win32
+		Development|Win64 = Development|Win64
+		Shipping|HTML5 = Shipping|HTML5
+		Shipping|Win32 = Shipping|Win32
+		Shipping|Win64 = Shipping|Win64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame Editor|HTML5.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame|HTML5.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.DebugGame|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development Editor|HTML5.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development|HTML5.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Development|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Shipping|HTML5.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Shipping|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599}.Shipping|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame Editor|HTML5.ActiveCfg = Invalid|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame Editor|Win32.ActiveCfg = Invalid|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Editor|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame Editor|Win64.Build.0 = DebugGame_Editor|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|HTML5.ActiveCfg = HTML5_DebugGame|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|HTML5.Build.0 = HTML5_DebugGame|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|Win32.ActiveCfg = DebugGame|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|Win32.Build.0 = DebugGame|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|Win64.ActiveCfg = DebugGame|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.DebugGame|Win64.Build.0 = DebugGame|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development Editor|HTML5.ActiveCfg = Invalid|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development Editor|Win32.ActiveCfg = Invalid|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development Editor|Win64.ActiveCfg = Development_Editor|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development Editor|Win64.Build.0 = Development_Editor|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|HTML5.ActiveCfg = HTML5_Development|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|HTML5.Build.0 = HTML5_Development|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|Win32.ActiveCfg = Development|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|Win32.Build.0 = Development|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|Win64.ActiveCfg = Development|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Development|Win64.Build.0 = Development|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|HTML5.ActiveCfg = HTML5_Shipping|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|HTML5.Build.0 = HTML5_Shipping|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|Win32.ActiveCfg = Shipping|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|Win32.Build.0 = Shipping|Win32
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|Win64.ActiveCfg = Shipping|x64
+		{6204C9A2-2D48-46DA-8E41-948FB134115B}.Shipping|Win64.Build.0 = Shipping|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A9546FE5-5EDD-4FFB-88FC-2CDA772C8599} = {3C3912DB-EAAD-4D2B-9A94-E3FD5D9CBC8E}
+		{6204C9A2-2D48-46DA-8E41-948FB134115B} = {0CE67888-FADB-400E-9060-74DF9A9EBE98}
+	EndGlobalSection
+EndGlobal

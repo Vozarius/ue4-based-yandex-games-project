@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<!--
+     HTML code used with Epic Games HTML5 projects
+
+     much of this is for UE4 development purposes.
+
+     to create a custom HTML file for your project:
+     - make a copy of this file - or make one from scratch
+     - and put it in: "your project folder"/Build/HTML/GameX.html.template
+-->
+
+<html lang="en">
+<head>
+	<title>%SHORTNAME%</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+
+	<link href="%PROJECTNAME%.css" rel="stylesheet">
+
+	<!-- Yandex Games SDK -->
+	<script src="/sdk.js"></script>
+	<script async src="/sdk.js" onload="initSDK()"></script>
+
+	<script>
+	(function() {
+		const __OldAudioContext = window.AudioContext || window.webkitAudioContext;
+		if (!__OldAudioContext) return;
+		let _origCtor = __OldAudioContext.prototype.constructor;
+
+		window.AudioContext = function(...args) {
+		const ctx = new __OldAudioContext(...args);
+		window.__ueAudioContext = ctx;          
+		return ctx;
+		};
+		window.AudioContext.prototype = __OldAudioContext.prototype;
+	})();
+	</script>
+
+</head>
+
+<body>
+	<script src="assets/js/sdk.js"></script>
+	<script src="assets/js/my_library.js"></script>
+
+	<script>
+  // Глобальный флаг, который указывает, что игра загрузилась
+  window.__UEReady = false;
+
+  // Обработчик переключения вкладок
+  document.addEventListener('visibilitychange', function() {
+    if (!window.__UEReady) {
+      console.log("== Game not ready yet — ignoring visibility change ==");
+      return;
+    }
+
+    const ctx = window.__ueAudioContext;
+    if (document.hidden) {
+      console.log("User has left — suspending audio immediately");
+      if (ctx && ctx.state === 'running') {
+        ctx.suspend().then(() => console.log("Audio suspended"));
+      }
+      if (typeof Module !== 'undefined' && Module._LeavePagePause) {
+        Module._LeavePagePause(1);
+      }
+    } else {
+      console.log("User returned — resuming audio");
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().then(() => console.log("Audio resumed"));
+      }
+      if (typeof Module !== 'undefined' && Module._LeavePagePause) {
+        Module._LeavePagePause(0);
+      }
+    }
+  });
+
+
+const KEY_CODES = {
+    KeyW: 1,
+    KeyA: 2,
+    KeyS: 3,
+    KeyD: 4,
+};
+
+const pressedKeys = new Set();
+let isEngLayout = true; // по умолчанию считаем раскладку английской
+
+// Простая проверка раскладки (можно улучшить)
+document.addEventListener('keydown', function (e) {
+    if (!window.__UEReady) {
+      console.log("== Game not ready yet — ignoring visibility change ==");
+      return;
+    }
+    const key = e.key;
+    const code = e.code;
+
+    // Раскладка: если символ латинский — считаем англ., иначе — не англ.
+    if (key.length === 1 && /[a-zA-Z]/.test(key)) {
+        isEngLayout = true;
+    } else if (key.length === 1) {
+        isEngLayout = false;
+    }
+
+    pressedKeys.add(code);
+});
+
+document.addEventListener('keyup', function (e) {
+    if (!window.__UEReady) {
+      console.log("== Game not ready yet — ignoring visibility change ==");
+      return;
+    }
+    const code = e.code;
+
+    // Специально обрабатываем отпускание ShiftLeft
+    if (code === 'ShiftLeft') {
+        if (typeof Module !== 'undefined' && Module._OnKeyProxyFromJS) {
+            Module._OnKeyProxyFromJS(5); // Send custom "release" signal
+        }
+    }
+
+    pressedKeys.delete(code);
+});
+
+// Отправка команд на каждый кадр
+function tick() {
+    for (const code of pressedKeys) {
+        let intCode = KEY_CODES[code];
+
+        // Специально обрабатываем ShiftLeft при удержании
+        if (code === 'ShiftLeft') {
+            intCode = 6;
+        }
+
+        if (typeof intCode !== 'undefined') {
+            const shouldSend = (code === 'ShiftLeft') || !isEngLayout;
+
+            if (shouldSend && typeof Module !== 'undefined' && Module._OnKeyProxyFromJS) {
+                Module._OnKeyProxyFromJS(intCode);
+            }
+        }
+    }
+
+    requestAnimationFrame(tick);
+}
+
+tick();
+
+</script>
+
+<div class="wrapper" id="mainarea">
+	<div class="alert alert-warning centered-axis-xy" style="min-height: 20px; display:none;" role="alert" id="compilingmessage">
+		<div id='loadTasks'> </div>
+	</div>
+	<!-- The "tabindex=0" specifier on the canvas is important to allow it to capture keyboard focus when clicking on it with a mouse -->
+	<canvas tabindex=0 id="canvas" class="emscripten" oncontextmenu="event.preventDefault()" style="display:none;">
+</div>
+<div class="row buttonarea text-center" id="buttonrow">
+	<div class="col-sm-2 text-center"></div>
+	<div class="col-sm-2 text-center"><button type="button" class="btn btn-primary" onclick="try { Module['pauseMainLoop'](); } catch(e) {console.error(e);}">Pause</button></div>
+	<div class="col-sm-2 text-center"><button type="button" class="btn btn-primary" onclick="try { Module['resumeMainLoop'](); } catch(e) {console.error(e);}">Resume</button></div>
+	<div class="col-sm-2 text-center"><button type="button" class="btn btn-primary" onclick="var w = document.getElementById('logwindow'); w.style.display = w.style.display ? '' : 'none';">Toggle Log</button></div>
+	<div class="col-sm-2 text-center"><button type="button" class="btn btn-primary" id='clear_indexeddb' onclick="try { deleteIndexedDBStorage(); } catch(e) {console.error(e);}">Clear IndexedDB</button></div>
+	<div class="col-sm-2 text-center"><button type="button" class="btn btn-primary" id="fullscreen_request">FullScreen</button></div>
+	<div class="col-sm-2 text-center"></div>
+	<div class="col-sm-2 text-center"></div>
+</div>
+<div class="texthalf text-normal jumbotron " id="logwindow" style='display:none'></div>
+
+<script src="%PROJECTNAME%.UE4.js"></script>
+
+</body>
+</html>
